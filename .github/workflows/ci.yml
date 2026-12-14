@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run QuestionMaster skill smoke test
+        env:
+          QUESTIONMASTER_DB: /tmp/qm_ci_test.db
+        run: |
+          python .agents/skills/question-master/scripts/qm.py next --json
+          python .agents/skills/question-master/scripts/qm.py hint 1 1
+          python .agents/skills/question-master/scripts/qm.py log 1 1
+          python .agents/skills/question-master/scripts/qm.py stats

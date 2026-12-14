@@ -26,3 +26,11 @@ Just talk to your AI agent in chat:
 - On first run, the skill copies `assets/questions.db` to `~/.questionmaster/questionmaster.db`.
 - All attempt history and capability scores persist across chats and workspaces in `~/.questionmaster/questionmaster.db`.
 - Set `QUESTIONMASTER_DB=/path/to/custom.db` to override the database location.
+
+## Contributing & License
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and how to test changes safely.
+
+Licensed under the [MIT License](LICENSE).
+
+> **Disclaimer:** QuestionMaster is intended for personal and educational interview practice. Problem metadata in the local dataset belongs to its respective owners (LeetCode).
