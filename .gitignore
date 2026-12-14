@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*$py.class
+data/questionmaster.db
+scope.txt
+.DS_Store
